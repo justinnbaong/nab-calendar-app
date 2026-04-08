@@ -7,6 +7,7 @@ import DayView from './components/DayView';
 import PersonModal from './components/PersonModal';
 import TaskModal from './components/TaskModal';
 import TaskDetailModal from './components/TaskDetailModal';
+import AIChat from './components/AIChat';
 import './App.css';
 import styles from './App.module.css';
 
@@ -97,6 +98,22 @@ export default function App() {
   function toggleComplete(id) {
     updateTasks(tasks.map(t=>t.id===id?{...t,completed:!t.completed}:t));
     setDetailModal({open:false,id:null});
+  }
+
+  // ── AI action handler ──────────────────────────────────────────────────
+  function applyAIActions(actions) {
+    let nextPeople = [...people];
+    let nextTasks  = [...tasks];
+    for (const { tool, result } of actions) {
+      if (!result?.ok) continue;
+      if (tool === 'create_task')  nextTasks   = [...nextTasks, result.task];
+      if (tool === 'update_task')  nextTasks   = nextTasks.map(t => t.id === result.task.id ? result.task : t);
+      if (tool === 'delete_task')  nextTasks   = nextTasks.filter(t => t.id !== result.taskId);
+      if (tool === 'add_person')   nextPeople  = [...nextPeople, result.person];
+    }
+    setPeople(nextPeople);
+    setTasks(nextTasks);
+    saveState({ people: nextPeople, tasks: nextTasks });
   }
 
   const editingPerson = people.find(p=>p.id===personModal.id) || null;
@@ -211,6 +228,9 @@ export default function App() {
         onSave={saveTask}
         onDelete={deleteTask}
       />
+      {/* AI Chat */}
+      <AIChat people={people} tasks={tasks} onApplyActions={applyAIActions} />
+
       <TaskDetailModal
         open={detailModal.open}
         onClose={()=>setDetailModal({open:false,id:null})}
