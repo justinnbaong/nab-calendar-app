@@ -1,0 +1,209 @@
+.outer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ── Sticky header row ── */
+.headerRow {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+.timeGutter {
+  width: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  border-right: 1px solid var(--border);
+}
+
+.allDayText {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.colHeader {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  gap: 2px;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+.colHeader:last-child { border-right: none; }
+
+.colLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.colHeaderToday .colLabel { color: var(--accent); }
+
+.colSub {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.colSubToday {
+  background: var(--accent);
+  color: #fff;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* ── All-day row ── */
+.allDayRow {
+  display: flex;
+  min-height: 36px;
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+  background: var(--surface);
+}
+
+.allDayCell {
+  flex: 1;
+  padding: 3px 4px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  cursor: pointer;
+  min-width: 0;
+}
+.allDayCell:last-child { border-right: none; }
+.allDayCell:hover { background: var(--surface2); }
+
+.allDayChip {
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.allDayChip:hover { opacity: 0.85; }
+
+/* ── Scrollable grid ── */
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.gridInner {
+  display: flex;
+  position: relative;
+}
+
+/* Time labels column */
+.timeCol {
+  width: 56px;
+  flex-shrink: 0;
+  position: relative;
+  border-right: 1px solid var(--border);
+}
+
+.timeLabel {
+  position: absolute;
+  right: 8px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Day columns */
+.dayCol {
+  flex: 1;
+  position: relative;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  min-width: 0;
+}
+.dayCol:last-child { border-right: none; }
+
+.todayBg { background: rgba(99,102,241,0.04); }
+
+/* Hour / half-hour lines */
+.hourLine {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+.halfLine {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Events */
+.event {
+  position: absolute;
+  left: 3px; right: 3px;
+  min-height: 22px;
+  height: 54px;
+  border-radius: 6px;
+  padding: 4px 7px;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  transition: opacity 0.1s, filter 0.1s;
+}
+.event:hover { filter: brightness(1.1); }
+.done { opacity: 0.45; text-decoration: line-through; }
+
+.eventTitle { font-size: 0.78rem; font-weight: 700; line-height: 1.2; }
+.eventTime  { font-size: 0.68rem; opacity: 0.85; margin-top: 1px; }
+
+/* Current time line */
+.nowLine {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: #ef4444;
+  pointer-events: none;
+  z-index: 2;
+}
+.nowDot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+}

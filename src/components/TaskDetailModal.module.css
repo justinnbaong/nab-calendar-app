@@ -1,0 +1,15 @@
+.header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+.colorDot { width: 14px; height: 14px; border-radius: 3px; margin-top: 4px; flex-shrink: 0; }
+.title { font-size: 1.1rem; font-weight: 700; }
+.desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; }
+
+.row { display: flex; gap: 8px; align-items: center; font-size: 0.85rem; margin-bottom: 8px; }
+.label { color: var(--text-muted); font-weight: 600; min-width: 80px; }
+.muted { color: var(--text-muted); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--surface2); border-radius: 20px;
+  padding: 3px 10px; font-size: 0.78rem; font-weight: 600;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }

@@ -1,0 +1,11 @@
+.picker { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.swatch {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: transform 0.1s, border-color 0.1s;
+}
+.swatch:hover { transform: scale(1.15); }
+.swatch.selected { border-color: #fff; transform: scale(1.1); }

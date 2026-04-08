@@ -1,0 +1,37 @@
+.group { margin-bottom: 16px; }
+.group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.group input,
+.group select,
+.group textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 9px 12px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.group input:focus,
+.group select:focus,
+.group textarea:focus { border-color: var(--accent); }
+.group textarea { resize: vertical; min-height: 70px; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+.primary  { background: var(--accent); color: #fff; }
+.primary:hover { background: var(--accent-hover); }
+.secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.secondary:hover { background: var(--border); }
+.danger { background: var(--danger); color: #fff; }
+.danger:hover { background: #dc2626; }

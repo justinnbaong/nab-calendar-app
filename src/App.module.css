@@ -1,0 +1,72 @@
+.app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+/* Header */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.logo { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.headerActions { display: flex; gap: 10px; }
+
+/* Body */
+.body { display: flex; flex: 1; overflow: hidden; }
+
+/* Main */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Nav */
+.nav {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.navTitle { font-size: 1.1rem; font-weight: 700; flex: 1; }
+
+.viewTabs { display: flex; gap: 4px; background: var(--bg); border-radius: 8px; padding: 3px; }
+.viewTab  { padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); background: transparent; transition: background 0.15s, color 0.15s; }
+.activeTab { background: var(--surface); color: var(--text); }
+
+/* Filter bar */
+.filterBar {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.filterLabel { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+.filterChip {
+  padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--border);
+  background: transparent; color: var(--text-muted);
+  transition: all 0.1s;
+}
+.activeChip { color: #fff; border-color: transparent; }
+
+/* Grid */
+.grid { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+/* Shared buttons */
+.btnPrimary   { background: var(--accent); color: #fff; }
+.btnPrimary:hover { background: var(--accent-hover); }
+.btnSecondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btnSecondary:hover { background: var(--border); }
+.btnIcon { background: transparent; color: var(--text-muted); padding: 6px 10px; font-size: 1.1rem; }
+.btnIcon:hover { color: var(--text); background: var(--surface2); }
+.btnSmall { background: var(--surface2); color: var(--text); border: 1px solid var(--border); font-size: 0.78rem; padding: 6px 12px; }
+.btnSmall:hover { background: var(--border); }
+
+@media (max-width: 700px) {
+  .body > aside { display: none; }
+}

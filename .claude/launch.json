@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Vite Dev Server",
+      "script": "dev",
+      "command": "npm run dev",
+      "cwd": ".",
+      "port": 5173,
+      "url": "http://localhost:5173",
+      "description": "React + Vite development server with HMR"
+    },
+    {
+      "name": "Vite Preview Server",
+      "script": "preview",
+      "command": "npm run preview",
+      "cwd": ".",
+      "port": 4173,
+      "url": "http://localhost:4173",
+      "description": "Vite preview server — serves the production build locally"
+    }
+  ]
+}

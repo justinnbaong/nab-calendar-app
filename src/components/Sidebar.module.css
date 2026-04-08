@@ -1,0 +1,104 @@
+.sidebar {
+  width: 260px;
+  min-width: 220px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.section { padding: 16px; border-bottom: 1px solid var(--border); }
+.grow { flex: 1; }
+
+.sectionTitle {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  user-select: none;
+}
+.person:hover { background: var(--surface2); }
+.person.active { background: var(--surface2); }
+
+.avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+
+.info { flex: 1; min-width: 0; }
+.name { font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.role { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.check { font-size: 0.75rem; color: var(--text-muted); cursor: pointer; padding: 2px; }
+
+.inlineInput {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  font-family: inherit;
+  outline: none;
+}
+
+.editBtn {
+  background: transparent;
+  border: none;
+  padding: 2px 3px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0;
+  border-radius: 4px;
+  transition: opacity 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+.editBtn:hover { background: var(--border); }
+
+.settingsBtn {
+  background: transparent;
+  border: none;
+  padding: 2px 3px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0;
+  border-radius: 4px;
+  transition: opacity 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+.settingsBtn:hover { background: var(--border); }
+
+.person:hover .editBtn,
+.person:hover .settingsBtn { opacity: 1; }
+
+.upcomingTask {
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  border-left: 3px solid;
+  background: var(--surface2);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.upcomingTask:hover { opacity: 0.85; }
+.upcomingTitle { font-size: 0.82rem; font-weight: 600; margin-bottom: 2px; }
+.upcomingMeta  { font-size: 0.72rem; color: var(--text-muted); }
+
+.empty { font-size: 0.8rem; color: var(--text-muted); padding: 4px 0; }
